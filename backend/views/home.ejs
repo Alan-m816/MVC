@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User List</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: #f5f5f5;
+            font-family: 'Courier New', monospace;
+            padding: 40px;
+        }
+
+        h1, h2 {
+            color: #00ffe0;
+        }
+
+        form {
+            margin-bottom: 30px;
+        }
+
+        input[type="text"] {
+            padding: 10px 12px;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            background-color: #2c2c2c;
+            color: #fff;
+            width: 220px;
+            margin-right: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #00ffe0;
+            color: #121212;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        button:hover {
+            background-color: #00ccb3;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        li {
+            background-color: #1f1f1f;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>MVC TEST</h2>
+    <form action="/add-user" method="POST">
+        <input type="text" name="name" placeholder="Enter name" required />
+        <button type="submit">Add User</button>
+    </form>
+    <h1>Users</h1>
+    <ul>
+        <% users.forEach(user => { %>
+            <li><%= user.name %></li>
+        <% }) %>
+    </ul>
+</body>
